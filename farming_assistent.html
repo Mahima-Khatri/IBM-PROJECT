@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroSmart AI | Smart Farming Assistant</title>
+
+<style>
+:root{
+  --primary:#2e7d32;
+  --secondary:#1b5e20;
+  --light:#f1f8e9;
+}
+
+/* Resetting for true full-screen and hiding main scrollbar */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  background: #fafafa;
+  overflow: hidden; /* Removes browser scroll bars */
+}
+
+/* HEADER - Fixed Height */
+header{
+  background: var(--primary);
+  color: white;
+  padding: 0 8%;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo{
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+nav a{
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* PAGE SYSTEM - Calculated height to prevent scrolling */
+.page{
+  display: none;
+  height: calc(100vh - 60px); 
+  width: 100%;
+  animation: fade 0.4s ease;
+  overflow-y: auto; /* Allows scrolling only inside sections if content is long */
+}
+
+.active{
+  display: block;
+}
+
+@keyframes fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* HOME PAGE - No Padding and No Scroll */
+#home {
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* HERO - Occupies 100% of the page container */
+.hero{
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+  url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1350&q=80');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+/* CONTENT PADDING for other pages */
+#about, #services, #roles, #contact {
+  padding: 60px 10%;
+  box-sizing: border-box;
+}
+
+/* GRID Layout */
+.grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.card{
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  border-top: 5px solid var(--primary);
+  transition: 0.3s;
+  color: #333;
+}
+
+.card:hover{
+  transform: translateY(-8px);
+}
+
+/* CONTACT BOX */
+.contact-box{
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  color: #333;
+}
+
+input, textarea{
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+button{
+  background: var(--primary);
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+footer{
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  position: relative;
+  width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">AgroSmart AI</div>
+  <nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('about')">About</a>
+    <a onclick="showPage('services')">Services</a>
+    <a onclick="showPage('roles')">Roles</a>
+    <a onclick="showPage('contact')">Contact</a>
+  </nav>
+</header>
+
+<div id="home" class="page active">
+  <div class="hero">
+    <h1>AI-Powered Smart Farming Assistant</h1>
+    <p>Direct Farmer–Company Agri Ecommerce with Intelligent Chat Support</p>
+  </div>
+</div>
+
+<div id="about" class="page">
+  <h2 style="text-align:center;color:#1b5e20;">About The Project</h2>
+  <p style="text-align:center;max-width:800px;margin:20px auto; color: #555; line-height: 1.6;">
+    AgroSmart AI eliminates middlemen vendors and enables farmers to directly 
+    purchase agricultural products from verified companies. 
+    Integrated chatbot provides multilingual assistance and smart recommendations.
+  </p>
+</div>
+
+<div id="services" class="page">
+  <h2 style="text-align:center;color:#1b5e20;">AI Smart Services</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🌱 Product Recommendation</h3>
+      <p>Suggests best seeds & fertilizers based on crop and season.</p>
+    </div>
+    <div class="card">
+      <h3>🪲 Pest Guidance</h3>
+      <p>Provides pest prevention and organic treatment advice.</p>
+    </div>
+    <div class="card">
+      <h3>📊 Market Insights</h3>
+      <p>Transparent pricing with product ratings & reviews.</p>
+    </div>
+  </div>
+</div>
+
+<div id="roles" class="page">
+  <h2 style="text-align:center;color:#1b5e20;">User Roles</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>👨‍🌾 Farmer</h3>
+      <p>Browse, compare, review and order products directly.</p>
+    </div>
+    <div class="card">
+      <h3>🏢 Company</h3>
+      <p>Register products and connect directly with farmers.</p>
+    </div>
+  </div>
+</div>
+
+<div id="contact" class="page">
+  <h2 style="text-align:center;color:#1b5e20;">Contact</h2>
+  <div class="contact-box">
+    <p><b>Developer:</b> Mahima Khatri</p>
+    <p><b>Project:</b> IBM Virtual Internship</p>
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <textarea rows="4" placeholder="Your Message"></textarea>
+    <button>Send Message</button>
+  </div>
+</div>
+
+<footer>
+  © 2026 AgroSmart AI | Developed by Mahima Khatri
+</footer>
+
+<script>
+function showPage(pageId){
+  const pages=document.querySelectorAll('.page');
+  pages.forEach(p=>p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+
+<script>
+  window.watsonAssistantChatOptions = {
+    integrationID: "d93a7128-c055-49fa-a665-70c6f34b64f2", // The ID of this integration.
+    region: "au-syd", // The region your integration is hosted in.
+    serviceInstanceID: "d364c02f-4249-4938-bbea-afc00683fd3e", // The ID of your service instance.
+    onLoad: async (instance) => { await instance.render(); }
+  };
+  setTimeout(function(){
+    const t=document.createElement('script');
+    t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+    document.head.appendChild(t);
+  });
+</script>
+
+</body>
+</html>
+
+
+
